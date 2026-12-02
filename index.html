@@ -377,7 +377,7 @@ $('#years').innerHTML = allYears.map(y=>`<span>${y.slice(2)}</span>`).join('');
 const orgs = Object.entries(count(e=>e.o.replace('臺北市動漫企劃人員職業工會','動漫企劃人員職業工會'))).sort((a,b)=>b[1]-a[1]).slice(0,12);
 $('#orgs').innerHTML = orgs.map(([o,n])=>`<span class="org">${esc(o)}<b>${n}</b></span>`).join('');
 
-$('#fk').innerHTML = '<option value="">全部類型</option>' + CATS.filter(([k])=>byCat[k]).map(([k])=>`<option value="${esc(k)}">${esc(k)}（${byCat[k]}）</option>`).join('');
+$('#fk').innerHTML = '<option value="">全部類型</option>' + CATS.filter(([k])=>byCat[k]).map(([k,j])=>`<option value="${esc(k)}">${esc(k)} / ${esc(j)}（${byCat[k]}）</option>`).join('');
 $('#fy').innerHTML = '<option value="">全部年份</option>' + years.slice().reverse().map(y=>`<option value="${y}">${y}（${byYear[y]}）</option>`).join('');
 
 function hl(text, q){ const t = esc(text); if(!q) return t; const i = t.toLowerCase().indexOf(esc(q).toLowerCase()); if(i<0) return t; const L = esc(q).length; return t.slice(0,i)+'<mark>'+t.slice(i,i+L)+'</mark>'+t.slice(i+L); }
